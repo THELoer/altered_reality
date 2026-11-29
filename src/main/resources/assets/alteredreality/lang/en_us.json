@@ -76,5 +76,9 @@
   "research.alteredreality.equipment_calibration": "Equipment Calibration",
   "research.alteredreality.anomaly_studies": "Anomaly Studies",
   "debug.alteredreality.stress": "DEBUG STRESS: [%s] %s/100",
-  "screen.alteredreality.laboratory.inputs": "Materials and optional equipment"
+  "screen.alteredreality.laboratory.inputs": "Materials and optional equipment",
+  "screen.alteredreality.archive.requirement.sample": "Sample characterization: unlock it by completing a laboratory analysis.",
+  "screen.alteredreality.archive.requirement.archive": "Archive cataloguing: submit Laboratory Notes in your off hand.",
+  "screen.alteredreality.archive.requirement.calibration": "Equipment calibration: submit a Precision Scale in your off hand.",
+  "screen.alteredreality.archive.requirement.anomaly": "Anomaly studies: unlock cataloguing and calibration first, then submit Anomalous Residue."
 }
