@@ -1,5 +1,4 @@
 package com.alteredreality.block;
-import com.alteredreality.registry.ModBlockEntities;
 import com.alteredreality.world.LaboratoryBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,8 +11,6 @@ import net.minecraft.world.level.block.CraftingTableBlock;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -29,10 +26,5 @@ public class LaboratoryTableBlock extends CraftingTableBlock implements EntityBl
  @Override public void onRemove(BlockState state,Level level,BlockPos pos,BlockState newState,boolean moving){
   if(!state.is(newState.getBlock())&&level.getBlockEntity(pos) instanceof LaboratoryBlockEntity laboratory){Containers.dropContents(level,pos,laboratory);level.removeBlockEntity(pos);}
   super.onRemove(state,level,pos,newState,moving);
- }
- @SuppressWarnings("unchecked")
- @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
-  if(level.isClientSide||type!=ModBlockEntities.LABORATORY.get())return null;
-  return (BlockEntityTicker<T>)(BlockEntityTicker<LaboratoryBlockEntity>)LaboratoryBlockEntity::tick;
- }
+ } 
 }
