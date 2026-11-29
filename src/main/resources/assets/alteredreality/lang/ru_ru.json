@@ -48,5 +48,22 @@
   "tooltip.alteredreality.family": "Класс соединения: %s",
   "message.alteredreality.restless_sleep": "Мысли не дают успокоиться. Пока не получается уснуть.",
   "screen.alteredreality.archive.title": "Архив исследований",
-  "screen.alteredreality.archive.empty": "Исследования пока не зарегистрированы."
+  "screen.alteredreality.archive.empty": "Исследования пока не зарегистрированы.",
+  "screen.alteredreality.laboratory.stage": "Этап: %s",
+  "screen.alteredreality.laboratory.stage_name.0": "Ожидание загрузки",
+  "screen.alteredreality.laboratory.stage_name.1": "Материал загружен",
+  "screen.alteredreality.laboratory.stage_name.2": "Смесь перемешана",
+  "screen.alteredreality.laboratory.stage_name.3": "Обработка завершена",
+  "screen.alteredreality.laboratory.stage_name.4": "Партия готова",
+  "screen.alteredreality.laboratory.quality": "Качество партии: %s/100",
+  "screen.alteredreality.laboratory.action.0": "Загрузить материал",
+  "screen.alteredreality.laboratory.action.1": "Перемешать вручную",
+  "screen.alteredreality.laboratory.action.2": "Обработать партию",
+  "screen.alteredreality.laboratory.action.3": "Упаковать образец",
+  "screen.alteredreality.laboratory.action.4": "Забрать готовую партию",
+  "message.alteredreality.lab_batch_complete": "Партия готова. Качество: %s/100",
+  "tooltip.alteredreality.batch_quality": "Качество партии: %s/100",
+  "tooltip.alteredreality.batch_purity": "Чистота: %s/100",
+  "tooltip.alteredreality.batch_stability": "Стабильность: %s/100",
+  "tooltip.alteredreality.batch_contamination": "Загрязнение: %s/100"
 }
