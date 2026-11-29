@@ -74,5 +74,7 @@
   "research.alteredreality.sample_characterization": "Характеристика образца",
   "research.alteredreality.archive_cataloguing": "Каталогизация архива",
   "research.alteredreality.equipment_calibration": "Калибровка оборудования",
-  "research.alteredreality.anomaly_studies": "Изучение аномалий"
+  "research.alteredreality.anomaly_studies": "Изучение аномалий",
+  "debug.alteredreality.stress": "ОТЛАДКА СТРЕССА: [%s] %s/100",
+  "screen.alteredreality.laboratory.inputs": "Материалы и дополнительное оборудование"
 }
