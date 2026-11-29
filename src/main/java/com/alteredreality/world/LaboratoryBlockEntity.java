@@ -1,8 +1,8 @@
 package com.alteredreality.world;
 
+import com.alteredreality.menu.LaboratoryMenu;
 import com.alteredreality.registry.ModBlockEntities;
 import com.alteredreality.registry.ModItems;
-import com.alteredreality.menu.LaboratoryMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -19,31 +19,32 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 
-/** Server-authoritative industrial lab station. All processes are abstract game research tasks. */
+/**
+ * A compact, manually operated workbench. Every operation is an abstract game action;
+ * no real-world chemical procedure is represented.
+ */
 public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, Container {
-    private static final int INPUT_SLOTS = 3;
     private static final int OUTPUT_SLOT = 3;
-    private static final int PROCESS_TICKS = 200;
     private NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
-    private int progress;
-    private int activeRecipe = -1;
+
+    // 0 = idle, 1 = loaded, 2 = mixed, 3 = processed, 4 = finished.
+    private int stage;
+    private int quality = 50;
 
     private final ContainerData data = new ContainerData() {
         @Override public int get(int index) {
             return switch (index) {
-                case 0 -> progress;
-                case 1 -> PROCESS_TICKS;
-                case 2 -> activeRecipe;
+                case 0 -> stage;
+                case 1 -> quality;
                 default -> 0;
             };
         }
         @Override public void set(int index, int value) {
-            if (index == 0) progress = value;
-            if (index == 2) activeRecipe = value;
+            if (index == 0) stage = value;
+            if (index == 1) quality = value;
         }
-        @Override public int getCount() { return 3; }
+        @Override public int getCount() { return 2; }
     };
 
     public LaboratoryBlockEntity(BlockPos pos, BlockState state) {
@@ -51,83 +52,67 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
     }
 
     public ContainerData getContainerData() { return data; }
-    @Override public Component getDisplayName() { return Component.translatable("container.alteredreality.laboratory"); }
+    @Override public Component getDisplayName() {
+        return Component.translatable("container.alteredreality.laboratory");
+    }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new LaboratoryMenu(id, inventory, this);
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, LaboratoryBlockEntity station) {
-        if (level.isClientSide) return;
-        int recipe = station.findRecipe();
-        if (recipe < 0 || !station.canAcceptOutput(station.recipeResult(recipe))) {
-            if (station.progress != 0 || station.activeRecipe != -1) {
-                station.progress = 0;
-                station.activeRecipe = -1;
-                station.setChanged();
+    /** Called only by the server-side menu button handler. */
+    public boolean performOperation(Player player) {
+        if (level == null || level.isClientSide || !stillValid(player)) return false;
+
+        switch (stage) {
+            case 0 -> {
+                if (!items.get(0).is(ModItems.ANOMALY_RESIDUE.get())
+                        || !items.get(1).is(ModItems.EMPTY_SAMPLE_JAR.get())
+                        || !items.get(OUTPUT_SLOT).isEmpty()) return false;
+                items.get(0).shrink(1);
+                quality = 48;
+                if (items.get(2).is(ModItems.PRECISION_SCALE.get())) quality += 12;
+                stage = 1;
             }
-            return;
+            case 1 -> {
+                // Manual mixing: without glassware, the improvised setup is less consistent.
+                quality += items.get(2).is(ModItems.LAB_GLASSWARE.get()) ? 12 : -8;
+                stage = 2;
+            }
+            case 2 -> {
+                // A burner is an optional control aid, not a required production gate.
+                quality += items.get(2).is(ModItems.LAB_BURNER.get()) ? 12 : -5;
+                stage = 3;
+            }
+            case 3 -> {
+                if (!items.get(1).is(ModItems.EMPTY_SAMPLE_JAR.get())
+                        || !items.get(OUTPUT_SLOT).isEmpty()) return false;
+                items.get(1).shrink(1);
+                quality = Math.max(5, Math.min(100, quality));
+                ItemStack result = new ItemStack(ModItems.SEALED_VIAL.get());
+                CompoundTag batch = result.getOrCreateTag();
+                batch.putInt("ARQuality", quality);
+                batch.putInt("ARPurity", Math.max(5, quality - 5));
+                batch.putInt("ARStability", Math.max(5, quality - 10));
+                batch.putInt("ARContamination", 100 - quality);
+                items.set(OUTPUT_SLOT, result);
+                stage = 4;
+                if (player instanceof ServerPlayer serverPlayer) {
+                    serverPlayer.displayClientMessage(Component.translatable(
+                            "message.alteredreality.lab_batch_complete", quality), true);
+                }
+            }
+            case 4 -> {
+                // Reset only after the finished vial has been collected.
+                if (!items.get(OUTPUT_SLOT).isEmpty()) return false;
+                stage = 0;
+                quality = 50;
+            }
+            default -> { return false; }
         }
-        if (station.activeRecipe != recipe) {
-            station.activeRecipe = recipe;
-            station.progress = 0;
-        }
-        station.progress++;
-        if (station.progress >= PROCESS_TICKS) {
-            station.completeRecipe(recipe);
-            station.progress = 0;
-            station.activeRecipe = -1;
-            station.grantResearch(recipe);
-        }
-        if (station.progress % 10 == 0 || station.progress == 0) {
-            station.setChanged();
-            level.sendBlockUpdated(pos, state, state, 3);
-        }
-    }
 
-    private int findRecipe() {
-        if (items.get(0).is(ModItems.ANOMALY_RESIDUE.get())
-                && items.get(1).is(ModItems.EMPTY_SAMPLE_JAR.get())
-                && items.get(2).is(ModItems.PRECISION_SCALE.get())) return 0;
-        if (items.get(0).is(ModItems.SEALED_VIAL.get())
-                && items.get(1).is(ModItems.LAB_NOTES.get())
-                && items.get(2).is(ModItems.LAB_GLASSWARE.get())) return 1;
-        return -1;
-    }
-
-    private ItemStack recipeResult(int recipe) {
-        return switch (recipe) {
-            case 0 -> new ItemStack(ModItems.SEALED_VIAL.get());
-            case 1 -> new ItemStack(ModItems.RESEARCH_ARCHIVE.get());
-            default -> ItemStack.EMPTY;
-        };
-    }
-
-    private boolean canAcceptOutput(ItemStack result) {
-        ItemStack output = items.get(OUTPUT_SLOT);
-        return output.isEmpty() || (ItemStack.isSameItemSameTags(output, result)
-                && output.getCount() + result.getCount() <= output.getMaxStackSize());
-    }
-
-    private void completeRecipe(int recipe) {
-        for (int slot = 0; slot < INPUT_SLOTS; slot++) items.get(slot).shrink(1);
-        ItemStack result = recipeResult(recipe);
-        if (items.get(OUTPUT_SLOT).isEmpty()) items.set(OUTPUT_SLOT, result);
-        else items.get(OUTPUT_SLOT).grow(result.getCount());
         setChanged();
-        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-    }
-
-    private void grantResearch(int recipe) {
-        if (level == null) return;
-        String key = recipe == 0 ? "sample_characterization" : "archive_cataloguing";
-        AABB area = new AABB(worldPosition).inflate(8.0D);
-        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, area)) {
-            CompoundTag root = player.getPersistentData();
-            if (!root.contains("AlteredRealityResearch")) root.put("AlteredRealityResearch", new CompoundTag());
-            root.getCompound("AlteredRealityResearch").putBoolean(key, true);
-            player.displayClientMessage(Component.translatable("message.alteredreality.research_unlocked",
-                    Component.translatable("research.alteredreality." + key)), true);
-        }
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        return true;
     }
 
     @Override public int getContainerSize() { return items.size(); }
@@ -135,20 +120,41 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
     @Override public ItemStack getItem(int slot) { return items.get(slot); }
     @Override public ItemStack removeItem(int slot, int amount) {
         ItemStack stack = ContainerHelper.removeItem(items, slot, amount);
-        if (!stack.isEmpty()) setChanged();
+        if (!stack.isEmpty()) {
+            if (slot == OUTPUT_SLOT && items.get(OUTPUT_SLOT).isEmpty() && stage == 4) {
+                stage = 0;
+                quality = 50;
+            }
+            setChanged();
+        }
         return stack;
     }
-    @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(items, slot); }
+    @Override public ItemStack removeItemNoUpdate(int slot) {
+        ItemStack stack = ContainerHelper.takeItem(items, slot);
+        if (slot == OUTPUT_SLOT && stage == 4) {
+            stage = 0;
+            quality = 50;
+            setChanged();
+        }
+        return stack;
+    }
     @Override public void setItem(int slot, ItemStack stack) {
         items.set(slot, stack);
         if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
         setChanged();
     }
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
-        return slot >= 0 && slot < INPUT_SLOTS;
+        if (slot == OUTPUT_SLOT || stage != 0) return false;
+        if (slot == 0) return stack.is(ModItems.ANOMALY_RESIDUE.get());
+        if (slot == 1) return stack.is(ModItems.EMPTY_SAMPLE_JAR.get());
+        if (slot == 2) return stack.is(ModItems.PRECISION_SCALE.get())
+                || stack.is(ModItems.LAB_GLASSWARE.get()) || stack.is(ModItems.LAB_BURNER.get());
+        return false;
     }
     @Override public void clearContent() {
         for (int slot = 0; slot < items.size(); slot++) items.set(slot, ItemStack.EMPTY);
+        stage = 0;
+        quality = 50;
         setChanged();
     }
     @Override public int getMaxStackSize() { return 64; }
@@ -161,15 +167,15 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         ContainerHelper.saveAllItems(tag, items);
-        tag.putInt("Progress", progress);
-        tag.putInt("ActiveRecipe", activeRecipe);
+        tag.putInt("ProcessStage", stage);
+        tag.putInt("BatchQuality", quality);
     }
 
     @Override public void load(CompoundTag tag) {
         super.load(tag);
         items = NonNullList.withSize(4, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, items);
-        progress = tag.getInt("Progress");
-        activeRecipe = tag.getInt("ActiveRecipe");
+        stage = tag.getInt("ProcessStage");
+        quality = tag.contains("BatchQuality") ? tag.getInt("BatchQuality") : 50;
     }
 }
