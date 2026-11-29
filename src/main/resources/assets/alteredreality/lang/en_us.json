@@ -47,6 +47,7 @@
   "tooltip.alteredreality.formula": "Molecular formula: %s",
   "tooltip.alteredreality.family": "Chemical family: %s",
   "message.alteredreality.restless_sleep": "Your thoughts won't settle. You cannot fall asleep yet.",
+  "debug.alteredreality.stress": "DEBUG STRESS: [%s] %s/100",
   "screen.alteredreality.archive.title": "Research Archive",
   "screen.alteredreality.archive.empty": "No research has been recorded yet.",
   "screen.alteredreality.laboratory.stage": "Stage: %s",
