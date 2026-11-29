@@ -26,9 +26,10 @@ public final class ModItems {
  public static final RegistryObject<Item> FENTANYL=ITEMS.register("fentanyl",()->new OpioidMedicineItem(new Item.Properties().stacksTo(16),OpioidMedicineItem.MedicineProfile.FENTANYL));
  public static final RegistryObject<Item> DUSK_CAPSULE=ITEMS.register("dusk_capsule",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.DUSK));
  public static final RegistryObject<Item> ECHO_DUST=ITEMS.register("echo_dust",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.ECHO));
+ public static final RegistryObject<Item> KETAMINE=ITEMS.register("ketamine",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.KETAMINE));
  public static final RegistryObject<Item> STABILIZER_INJECTOR=ITEMS.register("stabilizer_injector",()->new StabilizerInjectorItem(new Item.Properties().stacksTo(8)));
- public static final RegistryObject<Item> FOCUS_COMPOUND=ITEMS.register("focus_compound",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.FOCUS));
- public static final RegistryObject<Item> REDLINE_COMPOUND=ITEMS.register("redline_compound",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.REDLINE));
- public static final RegistryObject<Item> OVERDRIVE_COMPOUND=ITEMS.register("overdrive_compound",()->new StimulantItem(new Item.Properties().stacksTo(8),StimulantItem.Profile.OVERDRIVE));
+ public static final RegistryObject<Item> AMPHETAMINE=ITEMS.register("amphetamine",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.AMPHETAMINE));
+ public static final RegistryObject<Item> MEPHEDRONE=ITEMS.register("mephedrone",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.MEPHEDRONE));
+ public static final RegistryObject<Item> ALPHA_PVP=ITEMS.register("alpha_pvp",()->new StimulantItem(new Item.Properties().stacksTo(8),StimulantItem.Profile.ALPHA_PVP));
  private ModItems(){}
 }

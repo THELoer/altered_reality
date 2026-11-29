@@ -20,7 +20,8 @@
  "effect.alteredreality.respiratory_depression": "Угнетение дыхания",
  "effect.alteredreality.apnea": "Апноэ",
  "effect.alteredreality.overdose": "Критическая интоксикация",
- "item.alteredreality.focus_compound": "Концентрат фокуса",
- "item.alteredreality.redline_compound": "Состав «Красная черта»",
- "item.alteredreality.overdrive_compound": "Состав «Форсаж»"
+ "item.alteredreality.amphetamine": "Амфетамин",
+ "item.alteredreality.mephedrone": "Мефедрон",
+ "item.alteredreality.alpha_pvp": "Альфа-PVP",
+ "item.alteredreality.ketamine": "Кетамин"
 }

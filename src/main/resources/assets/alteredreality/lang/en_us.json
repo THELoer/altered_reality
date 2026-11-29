@@ -20,7 +20,8 @@
  "effect.alteredreality.respiratory_depression": "Respiratory Depression",
  "effect.alteredreality.apnea": "Apnea",
  "effect.alteredreality.overdose": "Critical Intoxication",
- "item.alteredreality.focus_compound": "Focus Compound",
- "item.alteredreality.redline_compound": "Redline Compound",
- "item.alteredreality.overdrive_compound": "Overdrive Compound"
+ "item.alteredreality.amphetamine": "Amphetamine",
+ "item.alteredreality.mephedrone": "Mephedrone",
+ "item.alteredreality.alpha_pvp": "Alpha-PVP",
+ "item.alteredreality.ketamine": "Ketamine"
 }

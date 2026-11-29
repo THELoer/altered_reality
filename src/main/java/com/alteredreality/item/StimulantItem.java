@@ -45,9 +45,9 @@ public class StimulantItem extends Item {
     }
 
     public enum Profile {
-        FOCUS(20 * 75, 0, 0, -1, -1, 1.0F, 20 * 20),
-        REDLINE(20 * 60, 1, 1, 0, -1, 1.5F, 20 * 30),
-        OVERDRIVE(20 * 42, 2, 2, 1, 0, 2.2F, 20 * 45);
+        AMPHETAMINE(20 * 75, 0, 0, -1, -1, 1.0F, 20 * 20),
+        MEPHEDRONE(20 * 60, 1, 1, 0, -1, 1.5F, 20 * 30),
+        ALPHA_PVP(20 * 42, 2, 2, 1, 0, 2.2F, 20 * 45);
 
         private final int duration;
         private final int speedAmplifier;
