@@ -3,6 +3,7 @@ package com.alteredreality.world;
 import com.alteredreality.menu.LaboratoryMenu;
 import com.alteredreality.registry.ModBlockEntities;
 import com.alteredreality.registry.ModItems;
+import com.alteredreality.system.ResearchSystem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -97,9 +98,7 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
                 batch.putInt("ARRisk", 100 - quality);
                 items.set(OUTPUT_SLOT, result);
                 stage = 4;
-                CompoundTag research = player.getPersistentData().getCompound("AlteredRealityResearch");
-                research.putBoolean("sample_characterization", true);
-                player.getPersistentData().put("AlteredRealityResearch", research);
+                ResearchSystem.unlock(player, ResearchSystem.SAMPLE_CHARACTERIZATION);
                 if (player instanceof ServerPlayer serverPlayer) {
                     serverPlayer.displayClientMessage(Component.translatable(
                             "message.alteredreality.lab_batch_complete", quality), true);
