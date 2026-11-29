@@ -34,10 +34,18 @@ public class ResearchArchiveItem extends Item {
             showNode(serverPlayer, ResearchSystem.ARCHIVE_CATALOGUING);
             showNode(serverPlayer, ResearchSystem.EQUIPMENT_CALIBRATION);
             showNode(serverPlayer, ResearchSystem.ANOMALY_STUDIES);
+            showRequirements(serverPlayer);
             serverPlayer.displayClientMessage(Component.translatable("screen.alteredreality.archive.hint")
                     .withStyle(ChatFormatting.GRAY), false);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    private static void showRequirements(ServerPlayer player) {
+        player.displayClientMessage(Component.translatable("screen.alteredreality.archive.requirement.sample"), false);
+        player.displayClientMessage(Component.translatable("screen.alteredreality.archive.requirement.archive"), false);
+        player.displayClientMessage(Component.translatable("screen.alteredreality.archive.requirement.calibration"), false);
+        player.displayClientMessage(Component.translatable("screen.alteredreality.archive.requirement.anomaly"), false);
     }
 
     private static void showNode(ServerPlayer player, String key) {
