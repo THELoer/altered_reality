@@ -39,7 +39,7 @@ public class LaboratoryScreen extends AbstractContainerScreen<LaboratoryMenu> {
         graphics.fill(x + 8, y + 81, x + imageWidth - 8, y + 82, 0xFF68747A);
         graphics.fill(x + 12, y + 116, x + imageWidth - 12, y + 185, 0xFF252C30);
         graphics.fill(x + 8, y + 186, x + imageWidth - 8, y + 211, 0xFF30383D);
-        int[] slotX = {12, 48, 84, 120, 156, 192};
+        int[] slotX = {22, 58, 94, 130, 166, 202};
         for (int sx : slotX) {
             graphics.fill(x + sx, y + 34, x + sx + 26, y + 60, 0xFF111518);
             graphics.fill(x + sx + 1, y + 35, x + sx + 25, y + 59, 0xFF3A444A);
