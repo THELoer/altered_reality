@@ -18,6 +18,8 @@ public final class AddictionEvents {
     private static final String ACUTE = "acuteLoad";
     private static final String OPIOID = "opioid";
     private static final String PERCEPTION = "perception";
+    private static final String STIMULANT_CRASH_AT = "stimulantCrashAt";
+    private static final String STIMULANT_CRASH_DONE = "stimulantCrashDone";
 
     private AddictionEvents() {}
 
@@ -42,6 +44,12 @@ public final class AddictionEvents {
             player.addEffect(new MobEffectInstance(ModEffects.OVERDOSE.get(), 20 * 35, 0, false, true, true));
             player.addEffect(new MobEffectInstance(ModEffects.RESPIRATORY_DEPRESSION.get(), 20 * 45, 2, false, true, true));
         }
+    }
+
+    public static void scheduleStimulantCrash(ServerPlayer player, int delayTicks) {
+        CompoundTag root = root(player);
+        root.putLong(STIMULANT_CRASH_AT, player.tickCount + Math.max(20, delayTicks));
+        root.putBoolean(STIMULANT_CRASH_DONE, false);
     }
 
     public static float getDependence(ServerPlayer player, String substanceClass) {
@@ -82,10 +90,22 @@ public final class AddictionEvents {
         CompoundTag root = root(player);
         float acute = root.getFloat(ACUTE);
         if (acute > 0.0F) root.putFloat(ACUTE, Math.max(0.0F, acute - 0.12F));
+        tickStimulantCrash(player, root);
         tickClass(player, root, OPIOID);
         tickClass(player, root, PERCEPTION);
         tickClass(player, root, "stimulant");
         tickClass(player, root, "dissociative");
+    }
+
+    private static void tickStimulantCrash(ServerPlayer player, CompoundTag root) {
+        long crashAt = root.getLong(STIMULANT_CRASH_AT);
+        if (crashAt > 0L && !root.getBoolean(STIMULANT_CRASH_DONE) && player.tickCount >= crashAt) {
+            player.addEffect(new MobEffectInstance(ModEffects.CRASH.get(), 20 * 35, 0, false, true, true));
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 25, 0, false, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 25, 0, false, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 20 * 25, 0, false, false, true));
+            root.putBoolean(STIMULANT_CRASH_DONE, true);
+        }
     }
 
     private static void tickClass(ServerPlayer player, CompoundTag root, String id) {
