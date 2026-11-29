@@ -74,5 +74,7 @@
   "research.alteredreality.sample_characterization": "Sample Characterization",
   "research.alteredreality.archive_cataloguing": "Archive Cataloguing",
   "research.alteredreality.equipment_calibration": "Equipment Calibration",
-  "research.alteredreality.anomaly_studies": "Anomaly Studies"
+  "research.alteredreality.anomaly_studies": "Anomaly Studies",
+  "debug.alteredreality.stress": "DEBUG STRESS: [%s] %s/100",
+  "screen.alteredreality.laboratory.inputs": "Materials and optional equipment"
 }
