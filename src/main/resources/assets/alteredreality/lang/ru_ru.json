@@ -45,5 +45,6 @@
   "item.alteredreality.lab_burner": "Лабораторная горелка",
   "tooltip.alteredreality.chemical_reference": "Химическая справка",
   "tooltip.alteredreality.formula": "Молекулярная формула: %s",
-  "tooltip.alteredreality.family": "Класс соединения: %s"
+  "tooltip.alteredreality.family": "Класс соединения: %s",
+  "message.alteredreality.restless_sleep": "Мысли не дают успокоиться. Пока не получается уснуть."
 }

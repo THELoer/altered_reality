@@ -126,7 +126,7 @@ public final class AddictionEvents {
         applyWithdrawal(player, id, stage);
     }
 
-    private static void applyWithdrawal(ServerPlayer player, String id, int stage) {
+    private static void applyWithdrawal(ServerPlayer player, String id, int stage) {\n        if (stage >= 1) StressSystem.forceWithdrawalStress(player);
         int duration = 120;
         int amplifier = Math.min(stage, 1);
         if (OPIOID.equals(id)) {

@@ -1,6 +1,6 @@
 package com.alteredreality.item;
 
-import com.alteredreality.system.AddictionEvents;
+import com.alteredreality.system.AddictionEvents;\nimport com.alteredreality.system.StressSystem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -27,7 +27,7 @@ public class StimulantItem extends Item {
             if (profile.jump >= 0) sp.addEffect(new MobEffectInstance(MobEffects.JUMP, duration / 2, profile.jump));
             if (profile.strength >= 0) sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, duration / 2, profile.strength));
             if (profile.confusion) sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 0));
-            AddictionEvents.recordUse(sp, "stimulant", profile.intensity, false);
+            AddictionEvents.recordUse(sp, "stimulant", profile.intensity, false);\n            StressSystem.relieve(sp, 34.0F, duration + 20 * 60 * 4);
             AddictionEvents.scheduleStimulantCrash(sp, duration + profile.crashDelay);
             if (!player.getAbilities().instabuild) stack.shrink(1);
         }
