@@ -95,6 +95,8 @@ public final class AddictionEvents {
         tickClass(player, root, PERCEPTION);
         tickClass(player, root, "stimulant");
         tickClass(player, root, "dissociative");
+        tickClass(player, root, "psychedelic");
+        tickClass(player, root, "cannabis");
     }
 
     private static void tickStimulantCrash(ServerPlayer player, CompoundTag root) {
@@ -132,13 +134,19 @@ public final class AddictionEvents {
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, amplifier, true, false, true));
             player.addEffect(new MobEffectInstance(MobEffects.HUNGER, duration, amplifier, true, false, true));
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 0, true, false, true));
+            if (stage >= 1) player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 1, true, false, true));
         } else if ("stimulant".equals(id)) {
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, amplifier, true, false, true));
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, amplifier, true, false, true));
             player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, duration, amplifier, true, false, true));
-        } else if ("dissociative".equals(id) || PERCEPTION.equals(id)) {
+            if (stage >= 1) player.addEffect(new MobEffectInstance(ModEffects.PARANOIA.get(), duration, 0, true, false, true));
+        } else if ("dissociative".equals(id) || PERCEPTION.equals(id) || "psychedelic".equals(id)) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, amplifier, true, false, true));
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, 0, true, false, true));
+            if (stage >= 1) player.addEffect(new MobEffectInstance(ModEffects.PARANOIA.get(), duration, 0, true, false, true));
+        } else if ("cannabis".equals(id)) {
+            player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration / 2, 0, true, false, true));
+            if (stage >= 2) player.addEffect(new MobEffectInstance(ModEffects.PARANOIA.get(), duration, 0, true, false, true));
         }
     }
 

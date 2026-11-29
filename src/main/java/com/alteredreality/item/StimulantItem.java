@@ -11,61 +11,41 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/** Fictional stimulant gameplay items. Recipes use abstract, invented game progression. */
+/** Stylized game effects; acquisition is abstract Minecraft crafting, not real chemistry. */
 public class StimulantItem extends Item {
     private final Profile profile;
+    public StimulantItem(Properties properties, Profile profile) { super(properties); this.profile = profile; }
 
-    public StimulantItem(Properties properties, Profile profile) {
-        super(properties);
-        this.profile = profile;
-    }
-
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-            float tolerance = AddictionEvents.getTolerance(serverPlayer, "stimulant");
-            float toleranceFactor = Math.max(0.4F, 1.0F - tolerance / 160.0F);
-            int duration = Math.max(100, (int) (profile.duration * toleranceFactor));
-
-            serverPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, duration, profile.speedAmplifier));
-            serverPlayer.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, duration, profile.hasteAmplifier));
-            if (profile.jumpAmplifier >= 0) {
-                serverPlayer.addEffect(new MobEffectInstance(MobEffects.JUMP, duration / 2, profile.jumpAmplifier));
-            }
-            if (profile.strengthAmplifier >= 0) {
-                serverPlayer.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, duration / 2, profile.strengthAmplifier));
-            }
-
-            AddictionEvents.recordUse(serverPlayer, "stimulant", profile.intensity, false);
-            AddictionEvents.scheduleStimulantCrash(serverPlayer, duration + profile.crashDelay);
+        if (!level.isClientSide && player instanceof ServerPlayer sp) {
+            float tolerance = AddictionEvents.getTolerance(sp, "stimulant");
+            float factor = Math.max(0.4F, 1.0F - tolerance / 160.0F);
+            int duration = Math.max(100, (int)(profile.duration * factor));
+            sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, duration, profile.speed));
+            sp.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, duration, profile.haste));
+            if (profile.jump >= 0) sp.addEffect(new MobEffectInstance(MobEffects.JUMP, duration / 2, profile.jump));
+            if (profile.strength >= 0) sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, duration / 2, profile.strength));
+            if (profile.confusion) sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 0));
+            AddictionEvents.recordUse(sp, "stimulant", profile.intensity, false);
+            AddictionEvents.scheduleStimulantCrash(sp, duration + profile.crashDelay);
             if (!player.getAbilities().instabuild) stack.shrink(1);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     public enum Profile {
-        AMPHETAMINE(20 * 75, 0, 0, -1, -1, 1.0F, 20 * 20),
-        MEPHEDRONE(20 * 60, 1, 1, 0, -1, 1.5F, 20 * 30),
-        ALPHA_PVP(20 * 42, 2, 2, 1, 0, 2.2F, 20 * 45);
-
-        private final int duration;
-        private final int speedAmplifier;
-        private final int hasteAmplifier;
-        private final int jumpAmplifier;
-        private final int strengthAmplifier;
-        private final float intensity;
-        private final int crashDelay;
-
-        Profile(int duration, int speedAmplifier, int hasteAmplifier, int jumpAmplifier,
-                int strengthAmplifier, float intensity, int crashDelay) {
-            this.duration = duration;
-            this.speedAmplifier = speedAmplifier;
-            this.hasteAmplifier = hasteAmplifier;
-            this.jumpAmplifier = jumpAmplifier;
-            this.strengthAmplifier = strengthAmplifier;
-            this.intensity = intensity;
-            this.crashDelay = crashDelay;
+        AMPHETAMINE(1500,0,0,-1,-1,1.0F,400,false),
+        MEPHEDRONE(1200,1,1,0,-1,1.5F,600,true),
+        ALPHA_PVP(840,2,2,1,0,2.2F,900,true),
+        COCAINE(900,1,1,-1,-1,1.35F,500,false),
+        MDMA(1800,0,0,0,-1,1.4F,700,true);
+        final int duration, speed, haste, jump, strength, crashDelay;
+        final float intensity;
+        final boolean confusion;
+        Profile(int duration,int speed,int haste,int jump,int strength,float intensity,int crashDelay,boolean confusion) {
+            this.duration=duration; this.speed=speed; this.haste=haste; this.jump=jump;
+            this.strength=strength; this.intensity=intensity; this.crashDelay=crashDelay; this.confusion=confusion;
         }
     }
 }

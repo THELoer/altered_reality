@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" P "," B "," I "],"key":{"P":{"item":"minecraft:paper"},"B":{"item":"minecraft:book"},"I":{"item":"minecraft:ink_sac"}},"result":{"item":"alteredreality:lab_notes"}}
