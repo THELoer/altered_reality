@@ -94,8 +94,12 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
                 batch.putInt("ARPurity", Math.max(5, quality - 5));
                 batch.putInt("ARStability", Math.max(5, quality - 10));
                 batch.putInt("ARContamination", 100 - quality);
+                batch.putInt("ARRisk", 100 - quality);
                 items.set(OUTPUT_SLOT, result);
                 stage = 4;
+                CompoundTag research = player.getPersistentData().getCompound("AlteredRealityResearch");
+                research.putBoolean("sample_characterization", true);
+                player.getPersistentData().put("AlteredRealityResearch", research);
                 if (player instanceof ServerPlayer serverPlayer) {
                     serverPlayer.displayClientMessage(Component.translatable(
                             "message.alteredreality.lab_batch_complete", quality), true);
@@ -141,6 +145,10 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
     @Override public void setItem(int slot, ItemStack stack) {
         items.set(slot, stack);
         if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
+        if (slot == OUTPUT_SLOT && stack.isEmpty() && stage == 4) {
+            stage = 0;
+            quality = 50;
+        }
         setChanged();
     }
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
