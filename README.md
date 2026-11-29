@@ -1,4 +1,5 @@
 # Altered Reality
+
 Minecraft 1.20.1 Forge psychological-horror/survival mod.
 
 ## Requirements
@@ -16,9 +17,22 @@ Run `gradle runClient` for a development client, or `gradle runServer` for a tes
 - Poppy crop with eight growth ages, seeds and mature harvest drops.
 - Abstract processing chain using fictional laboratory reagents.
 - Fictional morphine, codeine and fentanyl gameplay items.
-- Periodic healing, temporary health boost, respiratory depression, apnea and critical-intoxication events.
+- Respiratory depression, apnea and critical-intoxication gameplay events.
 - Persistent per-class dependence and tolerance, withdrawal stages and an emergency stabilizer injector.
-- Existing perception items using the same shared substance-state framework.
+- Perception items using a shared substance-state framework.
+- Hidden stress model with recovery from XP, quiet activities, food, sleep and selected gameplay effects.
+- Chemical-reference tooltips with formulas, families and short descriptive notes for 13 compounds.
+
+## Project documentation
+
+Development notes are maintained in Russian:
+
+- [Текущее состояние проекта](docs/PROJECT_STATUS.md)
+- [План разработки](docs/ROADMAP.md)
+- [Банк идей](docs/IDEAS_BACKLOG.md)
+- [Архитектура систем](docs/SYSTEMS_OVERVIEW.md)
+- [История изменений](docs/CHANGELOG.md)
+- [Модель веществ](docs/substance-system.md)
 
 ## Smoke test
 1. Start a creative world with Forge and this mod.
@@ -30,11 +44,8 @@ Run `gradle runClient` for a development client, or `gradle runServer` for a tes
 7. Allow in-game time to pass without re-use to observe withdrawal symptoms and gradual recovery.
 8. Check `logs/latest.log` for resource or registry errors.
 
-## Substance framework
-See [docs/substance-system.md](docs/substance-system.md) for the current gameplay model and planned class extension points.
-
 ## Safety and design
 All recipes and lab interactions are fictional game abstractions. They do not represent real extraction, synthesis, dosage or medical guidance. Real-world chemical procedures are deliberately not modeled.
 
 ## Known limitations
-The crop and item models currently use vanilla placeholder textures. Processing is represented by prototype crafting/smelting recipes, not a dedicated laboratory GUI or machine. Hallucination rendering, sound events, richer treatment and balancing remain future work.
+The laboratory table currently opens the vanilla crafting interface rather than a dedicated laboratory GUI. Processing is represented by prototype crafting/smelting recipes, not a fully featured laboratory machine. Hallucination rendering, sound events, richer treatment and balancing remain future work.
