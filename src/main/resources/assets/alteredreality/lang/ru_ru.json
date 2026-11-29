@@ -65,5 +65,6 @@
   "tooltip.alteredreality.batch_quality": "Качество партии: %s/100",
   "tooltip.alteredreality.batch_purity": "Чистота: %s/100",
   "tooltip.alteredreality.batch_stability": "Стабильность: %s/100",
-  "tooltip.alteredreality.batch_contamination": "Загрязнение: %s/100"
+  "tooltip.alteredreality.batch_contamination": "Загрязнение: %s/100",
+  "tooltip.alteredreality.batch_risk": "Риск партии: %s/100"
 }
