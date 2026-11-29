@@ -1,9 +1,8 @@
 name: Build
 on:
   push:
-    branches: [ main, 'feature/**' ]
+    branches: [ main, "feature/**" ]
   pull_request:
-    branches: [ main ]
 permissions:
   contents: read
 jobs:
@@ -16,4 +15,5 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - run: gradle build --no-daemon
+      - name: Build with Gradle
+        run: gradle build --no-daemon
