@@ -27,9 +27,13 @@ public final class ModItems {
  public static final RegistryObject<Item> DUSK_CAPSULE=ITEMS.register("dusk_capsule",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.DUSK));
  public static final RegistryObject<Item> ECHO_DUST=ITEMS.register("echo_dust",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.ECHO));
  public static final RegistryObject<Item> KETAMINE=ITEMS.register("ketamine",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.KETAMINE));
+ public static final RegistryObject<Item> LSD=ITEMS.register("lsd",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.LSD));
+ public static final RegistryObject<Item> CANNABIS=ITEMS.register("cannabis",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.CANNABIS));
  public static final RegistryObject<Item> STABILIZER_INJECTOR=ITEMS.register("stabilizer_injector",()->new StabilizerInjectorItem(new Item.Properties().stacksTo(8)));
  public static final RegistryObject<Item> AMPHETAMINE=ITEMS.register("amphetamine",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.AMPHETAMINE));
  public static final RegistryObject<Item> MEPHEDRONE=ITEMS.register("mephedrone",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.MEPHEDRONE));
  public static final RegistryObject<Item> ALPHA_PVP=ITEMS.register("alpha_pvp",()->new StimulantItem(new Item.Properties().stacksTo(8),StimulantItem.Profile.ALPHA_PVP));
+ public static final RegistryObject<Item> COCAINE=ITEMS.register("cocaine",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.COCAINE));
+ public static final RegistryObject<Item> MDMA=ITEMS.register("mdma",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.MDMA));
  private ModItems(){}
 }
