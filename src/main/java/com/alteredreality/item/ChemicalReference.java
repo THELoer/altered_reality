@@ -38,10 +38,23 @@ public final class ChemicalReference {
         ResourceLocation key = ForgeRegistries.ITEMS.getKey(stack.getItem());
         if (key == null || !AlteredReality.MOD_ID.equals(key.getNamespace())) return;
         Entry entry = ENTRIES.get(key.getPath());
-        if (entry == null) return;
-        event.getToolTip().add(Component.translatable("tooltip.alteredreality.chemical_reference"));
-        event.getToolTip().add(Component.translatable("tooltip.alteredreality.formula", entry.formula()));
-        event.getToolTip().add(Component.translatable("tooltip.alteredreality.family", entry.family()));
-        event.getToolTip().add(Component.literal(entry.note()));
+        if (entry != null) {
+            event.getToolTip().add(Component.translatable("tooltip.alteredreality.chemical_reference"));
+            event.getToolTip().add(Component.translatable("tooltip.alteredreality.formula", entry.formula()));
+            event.getToolTip().add(Component.translatable("tooltip.alteredreality.family", entry.family()));
+            event.getToolTip().add(Component.literal(entry.note()));
+        }
+
+        if (stack.hasTag() && stack.getTag().contains("ARQuality")) {
+            var batch = stack.getTag();
+            event.getToolTip().add(Component.translatable("tooltip.alteredreality.batch_quality",
+                    batch.getInt("ARQuality")));
+            event.getToolTip().add(Component.translatable("tooltip.alteredreality.batch_purity",
+                    batch.getInt("ARPurity")));
+            event.getToolTip().add(Component.translatable("tooltip.alteredreality.batch_stability",
+                    batch.getInt("ARStability")));
+            event.getToolTip().add(Component.translatable("tooltip.alteredreality.batch_contamination",
+                    batch.getInt("ARContamination")));
+        }
     }
 }
