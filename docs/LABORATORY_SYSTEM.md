@@ -114,3 +114,15 @@
 На время балансировки включён отладочный индикатор стресса в action bar: шкала из 20 делений и числовое значение 0–100. Это не постоянный HUD. Для отключения установите `DEBUG_STRESS_BAR = false` в `StressSystem`.
 
 Вероятность тошноты у игровых профилей веществ теперь задаётся отдельно и проверяется случайно. Числа являются параметрами игрового баланса, а не медицинской статистикой. Эффекты дезориентации не должны автоматически означать тошноту.
+
+
+## Research archive requirements and recovery
+
+The Research Archive now prints the prerequisite for each progression node when opened:
+
+- Sample Characterization is unlocked by completing a laboratory batch.
+- Archive Cataloguing requires submitting Laboratory Notes in the off hand after Sample Characterization.
+- Equipment Calibration requires submitting a Precision Scale in the off hand after Sample Characterization; the scale is not consumed.
+- Anomaly Studies requires both Archive Cataloguing and Equipment Calibration, then submission of Anomalous Residue.
+
+Laboratory save data is validated when loaded: process stage is constrained to the supported 0–4 range and batch quality to 5–100. If a save contains the finished stage but no output vial, the station safely returns to idle rather than remaining stuck.
