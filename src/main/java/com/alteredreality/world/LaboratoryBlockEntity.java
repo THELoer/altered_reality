@@ -42,8 +42,8 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
             };
         }
         @Override public void set(int index, int value) {
-            if (index == 0) stage = value;
-            if (index == 1) quality = value;
+            if (index == 0) stage = Math.max(0, Math.min(4, value));
+            if (index == 1) quality = Math.max(5, Math.min(100, value));
         }
         @Override public int getCount() { return 2; }
     };
@@ -185,7 +185,12 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
         super.load(tag);
         items = NonNullList.withSize(6, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, items);
-        stage = tag.getInt("ProcessStage");
-        quality = tag.contains("BatchQuality") ? tag.getInt("BatchQuality") : 50;
+        stage = Math.max(0, Math.min(4, tag.getInt("ProcessStage")));
+        quality = Math.max(5, Math.min(100, tag.contains("BatchQuality") ? tag.getInt("BatchQuality") : 50));
+        // A completed stage without its output is an invalid persisted state; recover safely.
+        if (stage == 4 && items.get(OUTPUT_SLOT).isEmpty()) {
+            stage = 0;
+            quality = 50;
+        }
     }
 }
