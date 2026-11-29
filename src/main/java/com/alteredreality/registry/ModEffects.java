@@ -3,6 +3,7 @@ import com.alteredreality.AlteredReality;
 import com.alteredreality.effect.AlteredStateEffect;
 import com.alteredreality.effect.ApneaEffect;
 import com.alteredreality.effect.OpioidAnalgesiaEffect;
+import com.alteredreality.effect.OverdoseEffect;
 import com.alteredreality.effect.RespiratoryDepressionEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -16,5 +17,6 @@ public final class ModEffects {
  public static final RegistryObject<MobEffect> OPIOID_ANALGESIA=EFFECTS.register("opioid_analgesia",OpioidAnalgesiaEffect::new);
  public static final RegistryObject<MobEffect> RESPIRATORY_DEPRESSION=EFFECTS.register("respiratory_depression",RespiratoryDepressionEffect::new);
  public static final RegistryObject<MobEffect> APNEA=EFFECTS.register("apnea",ApneaEffect::new);
+ public static final RegistryObject<MobEffect> OVERDOSE=EFFECTS.register("overdose",OverdoseEffect::new);
  private ModEffects(){}
 }

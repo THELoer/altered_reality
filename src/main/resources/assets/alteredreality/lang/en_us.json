@@ -12,10 +12,12 @@
  "item.alteredreality.morphine":"Morphine",
  "item.alteredreality.codeine":"Codeine",
  "item.alteredreality.fentanyl":"Fentanyl",
+ "item.alteredreality.stabilizer_injector":"Stabilizer Injector",
  "block.alteredreality.papaver_crop":"Poppy",
  "effect.alteredreality.altered_perception":"Altered Perception",
  "effect.alteredreality.crash":"Crash",
  "effect.alteredreality.opioid_analgesia":"Analgesia",
  "effect.alteredreality.respiratory_depression":"Respiratory Depression",
- "effect.alteredreality.apnea":"Apnea"
+ "effect.alteredreality.apnea":"Apnea",
+ "effect.alteredreality.overdose":"Critical Intoxication"
 }

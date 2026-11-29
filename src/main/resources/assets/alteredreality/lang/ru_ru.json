@@ -12,10 +12,12 @@
  "item.alteredreality.morphine":"Морфин",
  "item.alteredreality.codeine":"Кодеин",
  "item.alteredreality.fentanyl":"Фентанил",
+ "item.alteredreality.stabilizer_injector":"Стабилизирующий инъектор",
  "block.alteredreality.papaver_crop":"Мак",
  "effect.alteredreality.altered_perception":"Искажённое восприятие",
  "effect.alteredreality.crash":"Откат",
  "effect.alteredreality.opioid_analgesia":"Обезболивание",
  "effect.alteredreality.respiratory_depression":"Угнетение дыхания",
- "effect.alteredreality.apnea":"Апноэ"
+ "effect.alteredreality.apnea":"Апноэ",
+ "effect.alteredreality.overdose":"Критическая интоксикация"
 }

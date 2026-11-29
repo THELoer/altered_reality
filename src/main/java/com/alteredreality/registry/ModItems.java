@@ -2,6 +2,7 @@ package com.alteredreality.registry;
 import com.alteredreality.AlteredReality;
 import com.alteredreality.item.FictionalSubstanceItem;
 import com.alteredreality.item.OpioidMedicineItem;
+import com.alteredreality.item.StabilizerInjectorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
@@ -22,5 +23,6 @@ public final class ModItems {
  public static final RegistryObject<Item> FENTANYL=ITEMS.register("fentanyl",()->new OpioidMedicineItem(new Item.Properties().stacksTo(16),OpioidMedicineItem.MedicineProfile.FENTANYL));
  public static final RegistryObject<Item> DUSK_CAPSULE=ITEMS.register("dusk_capsule",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.DUSK));
  public static final RegistryObject<Item> ECHO_DUST=ITEMS.register("echo_dust",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.ECHO));
+ public static final RegistryObject<Item> STABILIZER_INJECTOR=ITEMS.register("stabilizer_injector",()->new StabilizerInjectorItem(new Item.Properties().stacksTo(8)));
  private ModItems(){}
 }

@@ -16,8 +16,8 @@ public class FictionalSubstanceItem extends Item {
   ItemStack stack=player.getItemInHand(hand);
   if(!level.isClientSide && player instanceof ServerPlayer sp){
    switch(profile){
-    case DUSK -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),20*45,0,false,true,true));AddictionEvents.recordUse(sp,1.0f);}
-    case ECHO -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),20*70,1,false,true,true));AddictionEvents.recordUse(sp,1.5f);}
+    case DUSK -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),20*45,0,false,true,true));AddictionEvents.recordUse(sp,"perception",1.0f,false);}
+    case ECHO -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),20*70,1,false,true,true));AddictionEvents.recordUse(sp,"perception",1.5f,false);}
    }
    if(!player.getAbilities().instabuild)stack.shrink(1);
   }
