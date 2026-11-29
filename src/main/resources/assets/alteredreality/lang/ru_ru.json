@@ -76,5 +76,9 @@
   "research.alteredreality.equipment_calibration": "Калибровка оборудования",
   "research.alteredreality.anomaly_studies": "Изучение аномалий",
   "debug.alteredreality.stress": "ОТЛАДКА СТРЕССА: [%s] %s/100",
-  "screen.alteredreality.laboratory.inputs": "Материалы и дополнительное оборудование"
+  "screen.alteredreality.laboratory.inputs": "Материалы и дополнительное оборудование",
+  "screen.alteredreality.archive.requirement.sample": "Характеристика образца: откройте, завершив лабораторный анализ.",
+  "screen.alteredreality.archive.requirement.archive": "Каталогизация архива: передайте лабораторный журнал во вторую руку.",
+  "screen.alteredreality.archive.requirement.calibration": "Калибровка оборудования: передайте точные весы во вторую руку.",
+  "screen.alteredreality.archive.requirement.anomaly": "Изучение аномалий: сначала откройте каталогизацию и калибровку, затем передайте аномальный осадок."
 }
