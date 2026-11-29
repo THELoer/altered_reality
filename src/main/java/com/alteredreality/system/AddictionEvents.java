@@ -11,10 +11,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * Shared, persistent gameplay model for dependence, tolerance, withdrawal and acute risk.
- * Substance classes are deliberately abstract game categories, not real pharmacology.
- */
+/** Persistent, fictional game model for dependence, tolerance, withdrawal and acute risk. */
 @Mod.EventBusSubscriber(modid = AlteredReality.MOD_ID)
 public final class AddictionEvents {
     private static final String ROOT = "AlteredRealitySubstanceState";
@@ -24,7 +21,6 @@ public final class AddictionEvents {
 
     private AddictionEvents() {}
 
-    /** Backwards-compatible entry point for older content. */
     public static void recordUse(ServerPlayer player, float intensity) {
         recordUse(player, PERCEPTION, intensity, false);
     }
@@ -37,10 +33,8 @@ public final class AddictionEvents {
         state.putFloat("dependence", clamp(state.getFloat("dependence") + effective * 0.85F, 0.0F, 100.0F));
         state.putFloat("tolerance", clamp(tolerance + intensity * 0.55F, 0.0F, 100.0F));
         state.putLong("abstinenceTicks", 0L);
-        state.putFloat("lastIntensity", intensity);
         root.putFloat(ACUTE, clamp(root.getFloat(ACUTE) + intensity * (respiratoryRisk ? 1.35F : 0.55F), 0.0F, 10.0F));
 
-        // Repeated use while respiratory symptoms are active is especially dangerous in-game.
         if (respiratoryRisk && player.hasEffect(ModEffects.RESPIRATORY_DEPRESSION.get())) {
             root.putFloat(ACUTE, clamp(root.getFloat(ACUTE) + intensity * 1.5F, 0.0F, 10.0F));
         }
@@ -50,16 +44,20 @@ public final class AddictionEvents {
         }
     }
 
+    public static float getDependence(ServerPlayer player, String substanceClass) {
+        return state(player, substanceClass).getFloat("dependence");
+    }
+
+    public static float getTolerance(ServerPlayer player, String substanceClass) {
+        return state(player, substanceClass).getFloat("tolerance");
+    }
+
     public static void relieveAcuteRisk(ServerPlayer player) {
         CompoundTag root = root(player);
         root.putFloat(ACUTE, 0.0F);
         player.removeEffect(ModEffects.OVERDOSE.get());
         player.removeEffect(ModEffects.RESPIRATORY_DEPRESSION.get());
         player.removeEffect(ModEffects.APNEA.get());
-    }
-
-    public static float getDependence(ServerPlayer player, String substanceClass) {
-        return state(player, substanceClass).getFloat("dependence");
     }
 
     private static CompoundTag root(ServerPlayer player) {
@@ -84,10 +82,8 @@ public final class AddictionEvents {
         CompoundTag root = root(player);
         float acute = root.getFloat(ACUTE);
         if (acute > 0.0F) root.putFloat(ACUTE, Math.max(0.0F, acute - 0.12F));
-
         tickClass(player, root, OPIOID);
         tickClass(player, root, PERCEPTION);
-        // Reserved class IDs make future stimulant and dissociative families data-compatible.
         tickClass(player, root, "stimulant");
         tickClass(player, root, "dissociative");
     }
@@ -99,12 +95,10 @@ public final class AddictionEvents {
         state.putLong("abstinenceTicks", abstinence);
         float dependence = state.getFloat("dependence");
         float tolerance = state.getFloat("tolerance");
-
         if (abstinence > 1200L) {
             state.putFloat("dependence", Math.max(0.0F, dependence - 0.006F));
             state.putFloat("tolerance", Math.max(0.0F, tolerance - 0.012F));
         }
-
         if (dependence < 12.0F || abstinence < 1800L || player.tickCount % 100 != 0) return;
         int stage = dependence >= 65.0F ? 2 : dependence >= 30.0F ? 1 : 0;
         applyWithdrawal(player, id, stage);
@@ -131,8 +125,6 @@ public final class AddictionEvents {
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
         CompoundTag oldData = event.getOriginal().getPersistentData();
-        if (oldData.contains(ROOT)) {
-            event.getEntity().getPersistentData().put(ROOT, oldData.get(ROOT).copy());
-        }
+        if (oldData.contains(ROOT)) event.getEntity().getPersistentData().put(ROOT, oldData.get(ROOT).copy());
     }
 }
