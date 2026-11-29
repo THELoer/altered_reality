@@ -42,5 +42,8 @@
   "item.alteredreality.research_archive": "Архив исследований",
   "item.alteredreality.anomaly_residue": "Аномальный осадок",
   "item.alteredreality.precision_scale": "Лабораторные весы",
-  "item.alteredreality.lab_burner": "Лабораторная горелка"
+  "item.alteredreality.lab_burner": "Лабораторная горелка",
+  "tooltip.alteredreality.chemical_reference": "Химическая справка",
+  "tooltip.alteredreality.formula": "Молекулярная формула: %s",
+  "tooltip.alteredreality.family": "Класс соединения: %s"
 }

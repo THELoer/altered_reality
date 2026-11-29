@@ -42,5 +42,8 @@
   "item.alteredreality.research_archive": "Research Archive",
   "item.alteredreality.anomaly_residue": "Anomalous Residue",
   "item.alteredreality.precision_scale": "Precision Scale",
-  "item.alteredreality.lab_burner": "Laboratory Burner"
+  "item.alteredreality.lab_burner": "Laboratory Burner",
+  "tooltip.alteredreality.chemical_reference": "Chemical reference",
+  "tooltip.alteredreality.formula": "Molecular formula: %s",
+  "tooltip.alteredreality.family": "Chemical family: %s"
 }
