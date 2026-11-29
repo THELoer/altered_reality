@@ -14,7 +14,7 @@ import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Hidden stress and coping model. Values are private gameplay state, never shown as a HUD bar. */
+/** Stress and coping model. The temporary debug action-bar meter is enabled for testing. */
 @Mod.EventBusSubscriber(modid = AlteredReality.MOD_ID)
 public final class StressSystem {
     private static final String ROOT = "AlteredRealityStress";
