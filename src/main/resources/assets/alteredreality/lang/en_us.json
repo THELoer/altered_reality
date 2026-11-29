@@ -65,5 +65,6 @@
   "tooltip.alteredreality.batch_quality": "Batch quality: %s/100",
   "tooltip.alteredreality.batch_purity": "Purity: %s/100",
   "tooltip.alteredreality.batch_stability": "Stability: %s/100",
-  "tooltip.alteredreality.batch_contamination": "Contamination: %s/100"
+  "tooltip.alteredreality.batch_contamination": "Contamination: %s/100",
+  "tooltip.alteredreality.batch_risk": "Batch risk: %s/100"
 }
