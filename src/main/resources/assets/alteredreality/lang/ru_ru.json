@@ -66,5 +66,13 @@
   "tooltip.alteredreality.batch_purity": "Чистота: %s/100",
   "tooltip.alteredreality.batch_stability": "Стабильность: %s/100",
   "tooltip.alteredreality.batch_contamination": "Загрязнение: %s/100",
-  "tooltip.alteredreality.batch_risk": "Риск партии: %s/100"
+  "tooltip.alteredreality.batch_risk": "Риск партии: %s/100",
+  "screen.alteredreality.archive.unlocked": "Открыто новое исследование.",
+  "screen.alteredreality.archive.hint": "Возьмите исследовательский предмет во вторую руку и используйте архив, чтобы передать его.",
+  "screen.alteredreality.archive.completed": "Завершено",
+  "screen.alteredreality.archive.locked": "Закрыто",
+  "research.alteredreality.sample_characterization": "Характеристика образца",
+  "research.alteredreality.archive_cataloguing": "Каталогизация архива",
+  "research.alteredreality.equipment_calibration": "Калибровка оборудования",
+  "research.alteredreality.anomaly_studies": "Изучение аномалий"
 }
