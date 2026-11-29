@@ -50,7 +50,7 @@ public class LaboratoryMenu extends AbstractContainerMenu {
             for (int col = 0; col < 9; col++)
                 addSlot(new Slot(inventory, col + row * 9 + 9, 43 + col * 18, 132 + row * 18));
         for (int col = 0; col < 9; col++)
-            addSlot(new Slot(inventory, col, 13 + col * 18, 186));
+            addSlot(new Slot(inventory, col, 43 + col * 18, 186));
     }
 
     public int getStage() { return data.get(0); }
