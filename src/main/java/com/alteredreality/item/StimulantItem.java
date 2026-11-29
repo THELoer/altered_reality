@@ -27,7 +27,7 @@ public class StimulantItem extends Item {
             sp.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, duration, profile.haste));
             if (profile.jump >= 0) sp.addEffect(new MobEffectInstance(MobEffects.JUMP, duration / 2, profile.jump));
             if (profile.strength >= 0) sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, duration / 2, profile.strength));
-            if (profile.confusion) sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 0));
+            if (profile.disorientation) sp.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, 0));
             if (sp.getRandom().nextFloat() < profile.nauseaChance)
                 sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 180, 0));
             AddictionEvents.recordUse(sp, "stimulant", profile.intensity, false);
@@ -46,11 +46,11 @@ public class StimulantItem extends Item {
         MDMA(1800,0,0,0,-1,1.4F,700,true,0.22F);
         final int duration, speed, haste, jump, strength, crashDelay;
         final float intensity, nauseaChance;
-        final boolean confusion;
-        Profile(int duration,int speed,int haste,int jump,int strength,float intensity,int crashDelay,boolean confusion,float nauseaChance) {
+        final boolean disorientation;
+        Profile(int duration,int speed,int haste,int jump,int strength,float intensity,int crashDelay,boolean disorientation,float nauseaChance) {
             this.duration=duration; this.speed=speed; this.haste=haste; this.jump=jump;
             this.strength=strength; this.intensity=intensity; this.crashDelay=crashDelay;
-            this.confusion=confusion; this.nauseaChance=nauseaChance;
+            this.disorientation=disorientation; this.nauseaChance=nauseaChance;
         }
     }
 }
