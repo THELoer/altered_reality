@@ -2,6 +2,8 @@ package com.alteredreality.client;
 
 import com.alteredreality.AlteredReality;
 import com.alteredreality.registry.ModBlocks;
+import com.alteredreality.registry.ModMenuTypes;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraftforge.api.distmarker.Dist;
@@ -15,8 +17,9 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(
-                ModBlocks.PAPAVER_CROP.get(), RenderType.cutout()
-        ));
+        event.enqueueWork(() -> {
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.PAPAVER_CROP.get(), RenderType.cutout());
+            MenuScreens.register(ModMenuTypes.LABORATORY.get(), LaboratoryScreen::new);
+        });
     }
 }
