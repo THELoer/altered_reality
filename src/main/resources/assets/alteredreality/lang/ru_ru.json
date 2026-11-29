@@ -36,5 +36,11 @@
   "item.alteredreality.lab_glassware": "Лабораторная посуда",
   "item.alteredreality.lab_notes": "Лабораторный журнал",
   "item.alteredreality.protective_goggles": "Защитные очки",
-  "item.alteredreality.lab_coat": "Лабораторный халат"
+  "item.alteredreality.lab_coat": "Лабораторный халат",
+  "itemGroup.alteredreality.main": "Altered Reality",
+  "item.alteredreality.empty_sample_jar": "Пустая пробирка",
+  "item.alteredreality.research_archive": "Архив исследований",
+  "item.alteredreality.anomaly_residue": "Аномальный осадок",
+  "item.alteredreality.precision_scale": "Лабораторные весы",
+  "item.alteredreality.lab_burner": "Лабораторная горелка"
 }

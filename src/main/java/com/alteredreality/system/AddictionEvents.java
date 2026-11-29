@@ -134,7 +134,6 @@ public final class AddictionEvents {
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, amplifier, true, false, true));
             player.addEffect(new MobEffectInstance(MobEffects.HUNGER, duration, amplifier, true, false, true));
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 0, true, false, true));
-            player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 0, true, false, true));
             if (stage >= 1) player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 1, true, false, true));
         } else if ("stimulant".equals(id)) {
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, amplifier, true, false, true));

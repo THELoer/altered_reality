@@ -36,5 +36,11 @@
   "item.alteredreality.lab_glassware": "Laboratory Glassware",
   "item.alteredreality.lab_notes": "Laboratory Notes",
   "item.alteredreality.protective_goggles": "Protective Goggles",
-  "item.alteredreality.lab_coat": "Lab Coat"
+  "item.alteredreality.lab_coat": "Lab Coat",
+  "itemGroup.alteredreality.main": "Altered Reality",
+  "item.alteredreality.empty_sample_jar": "Empty Sample Jar",
+  "item.alteredreality.research_archive": "Research Archive",
+  "item.alteredreality.anomaly_residue": "Anomalous Residue",
+  "item.alteredreality.precision_scale": "Precision Scale",
+  "item.alteredreality.lab_burner": "Laboratory Burner"
 }

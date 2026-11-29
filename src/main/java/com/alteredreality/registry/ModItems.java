@@ -17,6 +17,11 @@ public final class ModItems {
  public static final RegistryObject<Item> LAB_GLASSWARE=ITEMS.register("lab_glassware",()->new Item(new Item.Properties()));
  public static final RegistryObject<Item> LAB_NOTES=ITEMS.register("lab_notes",()->new Item(new Item.Properties()));
  public static final RegistryObject<Item> PROTECTIVE_GOGGLES=ITEMS.register("protective_goggles",()->new Item(new Item.Properties()));
+ public static final RegistryObject<Item> EMPTY_SAMPLE_JAR=ITEMS.register("empty_sample_jar",()->new Item(new Item.Properties()));
+ public static final RegistryObject<Item> RESEARCH_ARCHIVE=ITEMS.register("research_archive",()->new Item(new Item.Properties()));
+ public static final RegistryObject<Item> ANOMALY_RESIDUE=ITEMS.register("anomaly_residue",()->new Item(new Item.Properties()));
+ public static final RegistryObject<Item> PRECISION_SCALE=ITEMS.register("precision_scale",()->new Item(new Item.Properties()));
+ public static final RegistryObject<Item> LAB_BURNER=ITEMS.register("lab_burner",()->new Item(new Item.Properties()));
  public static final RegistryObject<Item> LAB_COAT=ITEMS.register("lab_coat",()->new Item(new Item.Properties().stacksTo(1)));
  public static final RegistryObject<Item> PAPAVER_SEEDS=ITEMS.register("papaver_seeds",()->new BlockItem(ModBlocks.PAPAVER_CROP.get(),new Item.Properties()));
  public static final RegistryObject<Item> POPPY_POD=ITEMS.register("poppy_pod",()->new Item(new Item.Properties()));
