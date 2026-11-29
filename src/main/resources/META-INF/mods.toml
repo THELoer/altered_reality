@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="alteredreality"
+version="${file.jarVersion}"
+displayName="Altered Reality"
+authors="THELoer"
+description='''
+A psychological horror and survival mod featuring fictional substances,
+dependency mechanics, altered perception and client-side hallucinations.
+'''
+
+[[dependencies.alteredreality]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.alteredreality]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
