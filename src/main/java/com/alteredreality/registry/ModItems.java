@@ -13,6 +13,11 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class ModItems {
  public static final DeferredRegister<Item> ITEMS=DeferredRegister.create(ForgeRegistries.ITEMS,AlteredReality.MOD_ID);
+ public static final RegistryObject<Item> LABORATORY_TABLE=ITEMS.register("laboratory_table",()->new BlockItem(ModBlocks.LABORATORY_TABLE.get(),new Item.Properties()));
+ public static final RegistryObject<Item> LAB_GLASSWARE=ITEMS.register("lab_glassware",()->new Item(new Item.Properties()));
+ public static final RegistryObject<Item> LAB_NOTES=ITEMS.register("lab_notes",()->new Item(new Item.Properties()));
+ public static final RegistryObject<Item> PROTECTIVE_GOGGLES=ITEMS.register("protective_goggles",()->new Item(new Item.Properties()));
+ public static final RegistryObject<Item> LAB_COAT=ITEMS.register("lab_coat",()->new Item(new Item.Properties().stacksTo(1)));
  public static final RegistryObject<Item> PAPAVER_SEEDS=ITEMS.register("papaver_seeds",()->new BlockItem(ModBlocks.PAPAVER_CROP.get(),new Item.Properties()));
  public static final RegistryObject<Item> POPPY_POD=ITEMS.register("poppy_pod",()->new Item(new Item.Properties()));
  public static final RegistryObject<Item> DRIED_PAPAVER_POD=ITEMS.register("dried_papaver_pod",()->new Item(new Item.Properties()));

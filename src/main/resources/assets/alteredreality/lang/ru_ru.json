@@ -31,5 +31,10 @@
   "item.alteredreality.cannabis": "Каннабис",
   "item.alteredreality.psilocybin": "Псилоцибин",
   "item.alteredreality.dmt": "ДМТ",
-  "item.alteredreality.mescaline": "Мескалин"
+  "item.alteredreality.mescaline": "Мескалин",
+  "block.alteredreality.laboratory_table": "Лабораторный стол",
+  "item.alteredreality.lab_glassware": "Лабораторная посуда",
+  "item.alteredreality.lab_notes": "Лабораторный журнал",
+  "item.alteredreality.protective_goggles": "Защитные очки",
+  "item.alteredreality.lab_coat": "Лабораторный халат"
 }

@@ -31,5 +31,10 @@
   "item.alteredreality.cannabis": "Cannabis",
   "item.alteredreality.psilocybin": "Psilocybin",
   "item.alteredreality.dmt": "DMT",
-  "item.alteredreality.mescaline": "Mescaline"
+  "item.alteredreality.mescaline": "Mescaline",
+  "block.alteredreality.laboratory_table": "Laboratory Table",
+  "item.alteredreality.lab_glassware": "Laboratory Glassware",
+  "item.alteredreality.lab_notes": "Laboratory Notes",
+  "item.alteredreality.protective_goggles": "Protective Goggles",
+  "item.alteredreality.lab_coat": "Lab Coat"
 }
