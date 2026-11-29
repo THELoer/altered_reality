@@ -1,1 +1,6 @@
-{"parent":"minecraft:block/crop","textures":{"crop":"minecraft:block/wheat_stage0"}}
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "alteredreality:block/papaver_stage0"
+  }
+}
