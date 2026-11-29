@@ -28,6 +28,9 @@ public final class ModItems {
  public static final RegistryObject<Item> ECHO_DUST=ITEMS.register("echo_dust",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.ECHO));
  public static final RegistryObject<Item> KETAMINE=ITEMS.register("ketamine",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.KETAMINE));
  public static final RegistryObject<Item> LSD=ITEMS.register("lsd",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.LSD));
+ public static final RegistryObject<Item> PSILOCYBIN=ITEMS.register("psilocybin",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.PSILOCYBIN));
+ public static final RegistryObject<Item> DMT=ITEMS.register("dmt",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.DMT));
+ public static final RegistryObject<Item> MESCALINE=ITEMS.register("mescaline",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.MESCALINE));
  public static final RegistryObject<Item> CANNABIS=ITEMS.register("cannabis",()->new FictionalSubstanceItem(new Item.Properties().stacksTo(16),FictionalSubstanceItem.SubstanceProfile.CANNABIS));
  public static final RegistryObject<Item> STABILIZER_INJECTOR=ITEMS.register("stabilizer_injector",()->new StabilizerInjectorItem(new Item.Properties().stacksTo(8)));
  public static final RegistryObject<Item> AMPHETAMINE=ITEMS.register("amphetamine",()->new StimulantItem(new Item.Properties().stacksTo(16),StimulantItem.Profile.AMPHETAMINE));

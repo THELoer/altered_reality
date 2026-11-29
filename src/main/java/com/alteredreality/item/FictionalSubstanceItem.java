@@ -22,11 +22,14 @@ public class FictionalSubstanceItem extends Item {
     case ECHO -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),1400,1));AddictionEvents.recordUse(sp,"perception",1.5f,false);}
     case KETAMINE -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),1100,1));sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION,700,0));sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,700,0));AddictionEvents.recordUse(sp,"dissociative",1.4f,false);}
     case LSD -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),2400,2));sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION,1600,0));AddictionEvents.recordUse(sp,"psychedelic",1.5f,false);}
+    case PSILOCYBIN -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),1900,2));sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION,900,0));AddictionEvents.recordUse(sp,"psychedelic",1.2f,false);}
+    case DMT -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),700,3));sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION,500,1));AddictionEvents.recordUse(sp,"psychedelic",1.6f,false);}
+    case MESCALINE -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),2100,2));sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION,1200,0));AddictionEvents.recordUse(sp,"psychedelic",1.3f,false);}
     case CANNABIS -> {sp.addEffect(new MobEffectInstance(ModEffects.ALTERED_PERCEPTION.get(),1000,0));sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION,240,0));AddictionEvents.recordUse(sp,"cannabis",0.65f,false);}
    }
    if(!player.getAbilities().instabuild)stack.shrink(1);
   }
   return InteractionResultHolder.sidedSuccess(stack,level.isClientSide());
  }
- public enum SubstanceProfile{DUSK,ECHO,KETAMINE,LSD,CANNABIS}
+ public enum SubstanceProfile{DUSK,ECHO,KETAMINE,LSD,PSILOCYBIN,DMT,MESCALINE,CANNABIS}
 }
