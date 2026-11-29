@@ -47,6 +47,7 @@
   "tooltip.alteredreality.formula": "Молекулярная формула: %s",
   "tooltip.alteredreality.family": "Класс соединения: %s",
   "message.alteredreality.restless_sleep": "Мысли не дают успокоиться. Пока не получается уснуть.",
+  "debug.alteredreality.stress": "ОТЛАДКА СТРЕССА: [%s] %s/100",
   "screen.alteredreality.archive.title": "Архив исследований",
   "screen.alteredreality.archive.empty": "Исследования пока не зарегистрированы.",
   "screen.alteredreality.laboratory.stage": "Этап: %s",
