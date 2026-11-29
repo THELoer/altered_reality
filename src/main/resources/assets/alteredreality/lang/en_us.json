@@ -66,5 +66,13 @@
   "tooltip.alteredreality.batch_purity": "Purity: %s/100",
   "tooltip.alteredreality.batch_stability": "Stability: %s/100",
   "tooltip.alteredreality.batch_contamination": "Contamination: %s/100",
-  "tooltip.alteredreality.batch_risk": "Batch risk: %s/100"
+  "tooltip.alteredreality.batch_risk": "Batch risk: %s/100",
+  "screen.alteredreality.archive.unlocked": "New research unlocked.",
+  "screen.alteredreality.archive.hint": "Hold a research item in your off hand and use the archive to submit it.",
+  "screen.alteredreality.archive.completed": "Completed",
+  "screen.alteredreality.archive.locked": "Locked",
+  "research.alteredreality.sample_characterization": "Sample Characterization",
+  "research.alteredreality.archive_cataloguing": "Archive Cataloguing",
+  "research.alteredreality.equipment_calibration": "Equipment Calibration",
+  "research.alteredreality.anomaly_studies": "Anomaly Studies"
 }
