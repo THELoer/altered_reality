@@ -27,6 +27,8 @@ public final class StressSystem {
     private static final String RELIEF = "relief";
     private static final String BAD_TRIP_UNTIL = "badTripUntil";
     private static final String SYMPTOM_COOLDOWN = "symptomCooldown";
+    // Temporary test HUD. Set to false to hide the stress bar without changing stress mechanics.
+    private static final boolean DEBUG_STRESS_BAR = true;
 
     private StressSystem() {}
 
@@ -133,6 +135,12 @@ public final class StressSystem {
         if (now < tag.getLong(BAD_TRIP_UNTIL)) stress = Math.max(stress, 99.0F);
 
         tag.putFloat(VALUE, clamp(stress, 0.0F, 100.0F));
+        if (DEBUG_STRESS_BAR) {
+            int filled = Math.round(tag.getFloat(VALUE) / 5.0F);
+            String bar = "▰".repeat(filled) + "▱".repeat(20 - filled);
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                    "debug.alteredreality.stress", bar, Math.round(tag.getFloat(VALUE))), true);
+        }
         applyUnpredictableSymptoms(player, tag, tag.getFloat(VALUE), now);
     }
 
