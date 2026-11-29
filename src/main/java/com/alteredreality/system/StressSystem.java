@@ -118,7 +118,8 @@ public final class StressSystem {
 
         double dx = player.getX() - tag.getDouble(LAST_X);
         double dz = player.getZ() - tag.getDouble(LAST_Z);
-        if (dx * dx + dz * dz > 0.01D && !sprinting) stress += 0.025F;
+        boolean moving = dx * dx + dz * dz > 0.01D;
+        if (moving && !sprinting) stress += 0.025F;
         tag.putDouble(LAST_X, player.getX());
         tag.putDouble(LAST_Z, player.getZ());
 
