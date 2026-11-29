@@ -28,6 +28,8 @@ public class StimulantItem extends Item {
             if (profile.jump >= 0) sp.addEffect(new MobEffectInstance(MobEffects.JUMP, duration / 2, profile.jump));
             if (profile.strength >= 0) sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, duration / 2, profile.strength));
             if (profile.confusion) sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, duration, 0));
+            if (sp.getRandom().nextFloat() < profile.nauseaChance)
+                sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 180, 0));
             AddictionEvents.recordUse(sp, "stimulant", profile.intensity, false);
             StressSystem.relieve(sp, 34.0F, duration + 20 * 60 * 4);
             AddictionEvents.scheduleStimulantCrash(sp, duration + profile.crashDelay);
@@ -37,17 +39,18 @@ public class StimulantItem extends Item {
     }
 
     public enum Profile {
-        AMPHETAMINE(1500,0,0,-1,-1,1.0F,400,false),
-        MEPHEDRONE(1200,1,1,0,-1,1.5F,600,true),
-        ALPHA_PVP(840,2,2,1,0,2.2F,900,true),
-        COCAINE(900,1,1,-1,-1,1.35F,500,false),
-        MDMA(1800,0,0,0,-1,1.4F,700,true);
+        AMPHETAMINE(1500,0,0,-1,-1,1.0F,400,false,0.08F),
+        MEPHEDRONE(1200,1,1,0,-1,1.5F,600,true,0.16F),
+        ALPHA_PVP(840,2,2,1,0,2.2F,900,true,0.14F),
+        COCAINE(900,1,1,-1,-1,1.35F,500,false,0.10F),
+        MDMA(1800,0,0,0,-1,1.4F,700,true,0.22F);
         final int duration, speed, haste, jump, strength, crashDelay;
-        final float intensity;
+        final float intensity, nauseaChance;
         final boolean confusion;
-        Profile(int duration,int speed,int haste,int jump,int strength,float intensity,int crashDelay,boolean confusion) {
+        Profile(int duration,int speed,int haste,int jump,int strength,float intensity,int crashDelay,boolean confusion,float nauseaChance) {
             this.duration=duration; this.speed=speed; this.haste=haste; this.jump=jump;
-            this.strength=strength; this.intensity=intensity; this.crashDelay=crashDelay; this.confusion=confusion;
+            this.strength=strength; this.intensity=intensity; this.crashDelay=crashDelay;
+            this.confusion=confusion; this.nauseaChance=nauseaChance;
         }
     }
 }
