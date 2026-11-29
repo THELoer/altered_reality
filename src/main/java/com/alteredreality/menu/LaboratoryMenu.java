@@ -31,12 +31,14 @@ public class LaboratoryMenu extends AbstractContainerMenu {
         super(ModMenuTypes.LABORATORY.get(), id);
         this.station = station;
         this.data = station.getContainerData();
-        checkContainerSize(station, 4);
+        checkContainerSize(station, 6);
         station.startOpen(inventory.player);
         addSlot(new Slot(station, 0, 26, 38));
         addSlot(new Slot(station, 1, 62, 38));
         addSlot(new Slot(station, 2, 98, 38));
-        addSlot(new Slot(station, 3, 170, 38) {
+        addSlot(new Slot(station, 3, 134, 38));
+        addSlot(new Slot(station, 4, 170, 38));
+        addSlot(new Slot(station, 5, 206, 38) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
         addPlayerInventory(inventory);
@@ -46,9 +48,9 @@ public class LaboratoryMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inventory) {
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(inventory, col + row * 9 + 9, 13 + col * 18, 132 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 43 + col * 18, 132 + row * 18));
         for (int col = 0; col < 9; col++)
-            addSlot(new Slot(inventory, col, 13 + col * 18, 186));
+            addSlot(new Slot(inventory, col, 43 + col * 18, 186));
     }
 
     public int getStage() { return data.get(0); }
@@ -68,10 +70,10 @@ public class LaboratoryMenu extends AbstractContainerMenu {
         if (slot != null && slot.hasItem()) {
             ItemStack stack = slot.getItem();
             original = stack.copy();
-            if (index < 4) {
-                if (!moveItemStackTo(stack, 4, 40, true)) return ItemStack.EMPTY;
+            if (index < 6) {
+                if (!moveItemStackTo(stack, 6, 42, true)) return ItemStack.EMPTY;
             } else {
-                if (!moveItemStackTo(stack, 0, 3, false)) return ItemStack.EMPTY;
+                if (!moveItemStackTo(stack, 0, 5, false)) return ItemStack.EMPTY;
             }
             if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
             else slot.setChanged();

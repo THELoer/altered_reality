@@ -12,7 +12,7 @@ public class LaboratoryScreen extends AbstractContainerScreen<LaboratoryMenu> {
 
     public LaboratoryScreen(LaboratoryMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        this.imageWidth = 208;
+        this.imageWidth = 244;
         this.imageHeight = 214;
         this.inventoryLabelY = 122;
     }
@@ -23,7 +23,7 @@ public class LaboratoryScreen extends AbstractContainerScreen<LaboratoryMenu> {
             if (minecraft != null && minecraft.gameMode != null) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0);
             }
-        }).bounds(leftPos + 12, topPos + 88, 184, 20).build());
+        }).bounds(leftPos + 12, topPos + 88, 220, 20).build());
     }
 
     private Component operationLabel() {
@@ -39,13 +39,13 @@ public class LaboratoryScreen extends AbstractContainerScreen<LaboratoryMenu> {
         graphics.fill(x + 8, y + 81, x + imageWidth - 8, y + 82, 0xFF68747A);
         graphics.fill(x + 12, y + 116, x + imageWidth - 12, y + 185, 0xFF252C30);
         graphics.fill(x + 8, y + 186, x + imageWidth - 8, y + 211, 0xFF30383D);
-        int[] slotX = {22, 58, 94, 166};
+        int[] slotX = {22, 58, 94, 130, 166, 202};
         for (int sx : slotX) {
             graphics.fill(x + sx, y + 34, x + sx + 26, y + 60, 0xFF111518);
             graphics.fill(x + sx + 1, y + 35, x + sx + 25, y + 59, 0xFF3A444A);
         }
-        graphics.fill(x + 12, y + 72, x + 196, y + 79, 0xFF101416);
-        int qualityWidth = (int)(184.0F * Math.max(0, Math.min(100, menu.getQuality())) / 100.0F);
+        graphics.fill(x + 12, y + 72, x + 232, y + 79, 0xFF101416);
+        int qualityWidth = (int)(220.0F * Math.max(0, Math.min(100, menu.getQuality())) / 100.0F);
         if (qualityWidth > 0) graphics.fill(x + 12, y + 72, x + 12 + qualityWidth, y + 79, 0xFFB27A3E);
     }
 

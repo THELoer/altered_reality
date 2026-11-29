@@ -18,6 +18,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = AlteredReality.MOD_ID)
 public final class StressSystem {
     private static final String ROOT = "AlteredRealityStress";
+    private static final boolean DEBUG_STRESS_BAR = true; // Temporary test overlay; set false to disable.
     private static final String VALUE = "value";
     private static final String LAST_X = "lastX";
     private static final String LAST_Z = "lastZ";
@@ -134,6 +135,13 @@ public final class StressSystem {
 
         tag.putFloat(VALUE, clamp(stress, 0.0F, 100.0F));
         applyUnpredictableSymptoms(player, tag, tag.getFloat(VALUE), now);
+        if (DEBUG_STRESS_BAR) {
+            int value = Math.round(tag.getFloat(VALUE));
+            int filled = Math.max(0, Math.min(20, Math.round(value / 5.0F)));
+            String bar = "▰".repeat(filled) + "▱".repeat(20 - filled);
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                    "debug.alteredreality.stress", bar, value), true);
+        }
     }
 
     private static void applyUnpredictableSymptoms(ServerPlayer player, CompoundTag tag, float stress, long now) {
