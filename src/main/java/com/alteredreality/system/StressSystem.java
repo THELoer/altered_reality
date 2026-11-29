@@ -64,7 +64,7 @@ public final class StressSystem {
     @SubscribeEvent
     public static void onXp(PlayerXpEvent.XpChange event) {
         if (event.getEntity() instanceof ServerPlayer player && event.getAmount() > 0) {
-            add(player, Math.min(2.2F, 0.25F + event.getAmount() * 0.012F));
+            reduce(player, Math.min(4.0F, 0.8F + event.getAmount() * 0.035F));
         }
     }
 
@@ -123,6 +123,9 @@ public final class StressSystem {
         tag.putDouble(LAST_Z, player.getZ());
 
         if (player.getFoodData().getFoodLevel() >= 18 && !sprinting && player.onGround()) stress -= 0.22F;
+        // Quiet activities provide small, repeatable recovery without exposing a stress meter.
+        if (player.isShiftKeyDown() && !moving && !sprinting && player.onGround()) stress -= 0.55F;
+        if (player.fishing != null) stress -= 0.30F;
         if (player.isPassenger()) stress -= 0.08F;
         if (now < tag.getLong(REST_UNTIL)) stress -= tag.getFloat(RELIEF) / 100.0F;
         else tag.putFloat(RELIEF, 0.0F);
@@ -147,6 +150,13 @@ public final class StressSystem {
             default -> player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, 0, true, false, true));
         }
         tag.putLong(SYMPTOM_COOLDOWN, now + 20L * (12 + player.getRandom().nextInt(24)));
+    }
+
+    private static void reduce(ServerPlayer player, float amount) {
+        CompoundTag tag = data(player);
+        if (player.level().getGameTime() >= tag.getLong(BAD_TRIP_UNTIL)) {
+            tag.putFloat(VALUE, clamp(tag.getFloat(VALUE) - amount, 0.0F, 100.0F));
+        }
     }
 
     private static void add(ServerPlayer player, float amount) {

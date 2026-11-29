@@ -1,6 +1,7 @@
 package com.alteredreality.item;
 import com.alteredreality.registry.ModEffects;
-import com.alteredreality.system.AddictionEvents;\nimport com.alteredreality.system.StressSystem;
+import com.alteredreality.system.AddictionEvents;
+import com.alteredreality.system.StressSystem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
