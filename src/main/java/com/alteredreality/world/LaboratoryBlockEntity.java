@@ -88,6 +88,8 @@ public class LaboratoryBlockEntity extends BlockEntity implements MenuProvider, 
                 if (!items.get(1).is(ModItems.EMPTY_SAMPLE_JAR.get())
                         || !items.get(OUTPUT_SLOT).isEmpty()) return false;
                 items.get(1).shrink(1);
+                if (ResearchSystem.isUnlocked(player, ResearchSystem.EQUIPMENT_CALIBRATION)) quality += 5;
+                if (ResearchSystem.isUnlocked(player, ResearchSystem.ANOMALY_STUDIES)) quality += 5;
                 quality = Math.max(5, Math.min(100, quality));
                 ItemStack result = new ItemStack(ModItems.SEALED_VIAL.get());
                 CompoundTag batch = result.getOrCreateTag();
